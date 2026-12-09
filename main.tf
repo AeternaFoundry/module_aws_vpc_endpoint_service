@@ -11,5 +11,14 @@ resource "aws_vpc_endpoint_service" "vpc_endpoint_services" {
   supported_regions          = each.value.supported_regions
   tags                       = each.value.tags
   tags_all                   = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
